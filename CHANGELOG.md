@@ -7,6 +7,27 @@ and this project adheres to semantic versioning starting at v1.0.0.
 
 ## [Unreleased]
 
+### Changed
+
+- Admin Web UI and Obsidian plugin: the front ends now share one
+  infrastructure-console design system. The accent moves from terracotta
+  to signal blue, fills are flat (no gradients), radii are square-leaning,
+  and status colours keep their own semantic meaning in both themes. Light
+  remains the default surface and dark is an equal counterpart; every
+  text/background pair used for text meets WCAG 2.1 AA.
+- Admin Web UI ergonomics: every pointer target is at least 24×24 px with
+  36 px primary controls (44 px on login/setup), keyboard focus is a
+  visible outline that is never suppressed, a skip link jumps to the main
+  content, the mobile drawer is a labelled control, table header cells
+  carry `scope="col"`, scrollable tables are bounded regions with pinned
+  headers, and the settings section rail sticks while the form scrolls.
+- Obsidian plugin ergonomics: the settings panel uses the same control
+  heights and flat fills, the conflict list rows are real buttons (they
+  were click-only `div`s and the only way into the resolver), and the
+  migrate, rollback-confirm, delete-conflicts and loading/error modal
+  families — previously emitted with no stylesheet rule at all — are now
+  styled.
+
 ### Fixed
 
 - Admin file history and diff headers now show the full path once, with
