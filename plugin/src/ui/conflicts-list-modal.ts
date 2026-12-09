@@ -68,9 +68,17 @@ export class ConflictsListModal extends Modal {
       return;
     }
 
-    const list = this.contentEl.createDiv({ cls: "pkvsync-conflicts-list" });
+    const list = this.contentEl.createDiv({
+      cls: "pkvsync-conflicts-list",
+      attr: { role: "list" }
+    });
     for (const pair of this.pairs) {
-      const row = list.createDiv({ cls: "pkvsync-conflict-row" });
+      // A click-only row is unreachable from the keyboard, and it is the
+      // only way into the resolver — so the row is a real button.
+      const row = list.createEl("button", {
+        cls: "pkvsync-conflict-row",
+        attr: { type: "button", title: pair.originalPath }
+      });
       row.createDiv({
         cls: "pkvsync-conflict-path",
         text: pair.originalPath

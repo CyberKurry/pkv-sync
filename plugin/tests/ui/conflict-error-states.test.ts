@@ -25,6 +25,7 @@ interface RecordedNode {
   tag: string;
   cls?: string;
   text?: string;
+  attrs: Record<string, string>;
   children: RecordedNode[];
   listeners: Map<string, () => void>;
 }
@@ -35,6 +36,7 @@ function makeElementRecorder(): {
 } {
   const root: RecordedNode = {
     tag: "div",
+    attrs: {},
     children: [],
     listeners: new Map()
   };
@@ -45,8 +47,10 @@ function makeElementRecorder(): {
     addClass: vi.fn(),
     createDiv: (opts: { cls?: string; text?: string } = {}) =>
       attach(node, "div", opts),
-    createEl: (tag: string, opts: { cls?: string; text?: string } = {}) =>
-      attach(node, tag, opts),
+    createEl: (
+      tag: string,
+      opts: { cls?: string; text?: string; attr?: Record<string, string> } = {}
+    ) => attach(node, tag, opts),
     setAttr: vi.fn(),
     setText: vi.fn((t: string) => {
       node.text = t;
@@ -55,12 +59,13 @@ function makeElementRecorder(): {
   const attach = (
     parent: RecordedNode,
     tag: string,
-    opts: { cls?: string; text?: string }
+    opts: { cls?: string; text?: string; attr?: Record<string, string> }
   ): Record<string, unknown> => {
     const node: RecordedNode = {
       tag,
       cls: opts.cls,
       text: opts.text,
+      attrs: { ...(opts.attr ?? {}) },
       children: [],
       listeners: new Map()
     };
@@ -128,6 +133,31 @@ describe("ConflictsListModal error handling (V7)", () => {
         flatten(root).some((n) => n.cls === "pkvsync-conflict-row")
       ).toBe(true);
     });
+  });
+
+  it("renders each pair row as a keyboard-reachable button, not a click-only div", async () => {
+    const { root, element } = makeElementRecorder();
+    const modal = new ConflictsListModal(
+      { vault: {} } as never,
+      en,
+      vi.fn(),
+      () => Promise.resolve([pair()])
+    );
+    (modal as unknown as { contentEl: unknown }).contentEl = element;
+
+    modal.open();
+    await vi.waitFor(() => {
+      expect(
+        flatten(root).some((n) => n.cls === "pkvsync-conflict-row")
+      ).toBe(true);
+    });
+
+    const row = flatten(root).find((n) => n.cls === "pkvsync-conflict-row");
+    expect(row?.tag).toBe("button");
+    // The row is the only way into the resolver, so it must be operable
+    // with Enter/Space exactly like a mouse click.
+    expect(row?.attrs?.type).toBe("button");
+    expect(row?.listeners.has("click")).toBe(true);
   });
 });
 
