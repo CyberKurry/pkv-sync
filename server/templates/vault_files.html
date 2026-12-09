@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{{ vault.name }} {{ t.files }} - {{ t.admin_title }}{% endblock %}
-{% block nav_vaults %}is-active{% endblock %}
+{% block nav_vaults %}is-active{% endblock %}{% block nav_vaults_current %} aria-current="page"{% endblock %}
 {% block page_title %}{{ vault.name }} {{ t.files }}{% endblock %}
 {% block header_actions %}
 <a class="secondary action-button" href="/admin/vaults"><svg class="admin-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#arrow-left"></use></svg> {{ t.vaults }}</a>
@@ -22,7 +22,7 @@
   {% else %}
   <div class="table-scroll file-table-scroll" role="region" aria-label="{{ t.files }}" tabindex="0">
   <table class="data-table file-table">
-    <thead><tr><th>{{ t.path }}</th><th>{{ t.size }}</th><th>{{ t.kind }}</th><th></th></tr></thead>
+    <thead><tr><th scope="col">{{ t.path }}</th><th scope="col">{{ t.size }}</th><th scope="col">{{ t.kind }}</th><th scope="col"></th></tr></thead>
     <tbody>
     {% for file in files %}
       <tr>

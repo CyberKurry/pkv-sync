@@ -9,45 +9,46 @@
   {% block page_scripts %}{% endblock %}
 </head>
 <body class="admin-body">
-  <input id="admin-sidebar-toggle" class="sidebar-toggle" type="checkbox" aria-hidden="true">
+  <a class="skip-link" href="#admin-main">{{ t.skip_to_content }}</a>
+  <input id="admin-sidebar-toggle" class="sidebar-toggle" type="checkbox" aria-label="{{ t.toggle_navigation }}">
   <label class="sidebar-scrim" for="admin-sidebar-toggle" aria-hidden="true"></label>
   <div class="app-shell">
-    <aside class="sidebar">
+    <aside class="sidebar" id="admin-sidebar">
       <a href="/admin" class="brand" aria-label="PKV Sync">
         <span class="brand-mark" aria-hidden="true">
           <span class="brand-bracket">[</span><span class="brand-word brand-word-1">PKV</span><span class="brand-slash">/</span><span class="brand-word brand-word-2">SYNC</span><span class="brand-bracket">]</span>
         </span>
       </a>
-      <label class="sidebar-close" for="admin-sidebar-toggle" aria-label="{{ t.close_navigation }}">
+      <label class="sidebar-close" for="admin-sidebar-toggle" aria-hidden="true">
         <svg class="admin-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#x"></use></svg>
       </label>
 
       <nav class="sidebar-nav" aria-label="{{ t.admin_navigation }}">
-        <a href="/admin" class="nav-link {% block nav_dashboard %}{% endblock %}">
+        <a href="/admin" class="nav-link {% block nav_dashboard %}{% endblock %}"{% block nav_dashboard_current %}{% endblock %}>
           <svg class="nav-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#gauge"></use></svg>
           <span>{{ t.dashboard }}</span>
         </a>
-        <a href="/admin/users" class="nav-link {% block nav_users %}{% endblock %}">
+        <a href="/admin/users" class="nav-link {% block nav_users %}{% endblock %}"{% block nav_users_current %}{% endblock %}>
           <svg class="nav-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#users-round"></use></svg>
           <span>{{ t.users }}</span>
         </a>
-        <a href="/admin/vaults" class="nav-link {% block nav_vaults %}{% endblock %}">
+        <a href="/admin/vaults" class="nav-link {% block nav_vaults %}{% endblock %}"{% block nav_vaults_current %}{% endblock %}>
           <svg class="nav-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#database"></use></svg>
           <span>{{ t.vaults }}</span>
         </a>
-        <a href="/admin/devices" class="nav-link {% block nav_devices %}{% endblock %}">
+        <a href="/admin/devices" class="nav-link {% block nav_devices %}{% endblock %}"{% block nav_devices_current %}{% endblock %}>
           <svg class="nav-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#monitor"></use></svg>
           <span>{{ t.devices }}</span>
         </a>
-        <a href="/admin/invites" class="nav-link {% block nav_invites %}{% endblock %}">
+        <a href="/admin/invites" class="nav-link {% block nav_invites %}{% endblock %}"{% block nav_invites_current %}{% endblock %}>
           <svg class="nav-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#user-plus"></use></svg>
           <span>{{ t.invites }}</span>
         </a>
-        <a href="/admin/activity" class="nav-link {% block nav_activity %}{% endblock %}">
+        <a href="/admin/activity" class="nav-link {% block nav_activity %}{% endblock %}"{% block nav_activity_current %}{% endblock %}>
           <svg class="nav-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#activity"></use></svg>
           <span>{{ t.activity }}</span>
         </a>
-        <a href="/admin/settings" class="nav-link {% block nav_settings %}{% endblock %}">
+        <a href="/admin/settings" class="nav-link {% block nav_settings %}{% endblock %}"{% block nav_settings_current %}{% endblock %}>
           <svg class="nav-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#settings"></use></svg>
           <span>{{ t.settings }}</span>
         </a>
@@ -99,14 +100,14 @@
     <section class="main-panel">
       <header class="page-bar">
         <div class="page-title-row">
-          <label class="mobile-menu-button" for="admin-sidebar-toggle" aria-label="{{ t.open_navigation }}">
+          <label class="mobile-menu-button" for="admin-sidebar-toggle" aria-hidden="true">
             <svg class="admin-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#menu"></use></svg>
           </label>
           <h1>{% block page_title %}{{ t.admin_title }}{% endblock %}</h1>
         </div>
         <div class="page-actions">{% block header_actions %}{% endblock %}</div>
       </header>
-      <main class="page-content">
+      <main id="admin-main" class="page-content" tabindex="-1">
         {% block content %}{% endblock %}
       </main>
       <footer class="colophon" data-pkv-colophon>

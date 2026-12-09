@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{{ path }} {{ t.history }} - {{ t.admin_title }}{% endblock %}
-{% block nav_vaults %}is-active{% endblock %}
+{% block nav_vaults %}is-active{% endblock %}{% block nav_vaults_current %} aria-current="page"{% endblock %}
 {% block page_title %}{{ t.history }}{% endblock %}
 {% block header_actions %}
 <a class="secondary action-button" href="/admin/vaults/{{ vault.id }}/files"><svg class="admin-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#folder-open"></use></svg> {{ t.files }}</a>

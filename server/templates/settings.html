@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{{ t.settings }} - {{ t.admin_title }}{% endblock %}
-{% block nav_settings %}is-active{% endblock %}
+{% block nav_settings %}is-active{% endblock %}{% block nav_settings_current %} aria-current="page"{% endblock %}
 {% block page_title %}{{ t.settings }}{% endblock %}
 {% block header_actions %}
 <button class="primary action-button" form="settings-form"><svg class="admin-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#save"></use></svg>{{ t.save_changes }}</button>

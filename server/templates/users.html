@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{{ t.users }} - {{ t.admin_title }}{% endblock %}
-{% block nav_users %}is-active{% endblock %}
+{% block nav_users %}is-active{% endblock %}{% block nav_users_current %} aria-current="page"{% endblock %}
 {% block page_title %}{{ t.user_management }}{% endblock %}
 {% block header_actions %}
 <a class="primary action-button" href="#create-user"><svg class="admin-icon" aria-hidden="true"><use href="/admin/static/lucide-icons.svg#user-plus"></use></svg> {{ t.create_user }}</a>
@@ -26,9 +26,9 @@
 </form>
 
 <section class="panel table-panel users-table">
-  <div class="table-scroll">
+  <div class="table-scroll" role="region" aria-label="{{ t.users }}" tabindex="0">
   <table class="data-table">
-    <thead><tr><th>{{ t.username }}</th><th>{{ t.status }}</th><th>{{ t.vaults }}</th><th>{{ t.last_sync }}</th><th>{{ t.created }}</th><th>{{ t.admin }}</th><th class="align-right">{{ t.actions }}</th></tr></thead>
+    <thead><tr><th scope="col">{{ t.username }}</th><th scope="col">{{ t.status }}</th><th scope="col">{{ t.vaults }}</th><th scope="col">{{ t.last_sync }}</th><th scope="col">{{ t.created }}</th><th scope="col">{{ t.admin }}</th><th scope="col" class="align-right">{{ t.actions }}</th></tr></thead>
     <tbody>
     {% for u in users %}
       <tr>

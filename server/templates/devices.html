@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}{{ t.devices }} - {{ t.admin_title }}{% endblock %}
-{% block nav_devices %}is-active{% endblock %}
+{% block nav_devices %}is-active{% endblock %}{% block nav_devices_current %} aria-current="page"{% endblock %}
 {% block page_title %}{{ t.device_tokens }}{% endblock %}
 {% block header_actions %}
 <a class="primary action-button" href="#create-token">
@@ -18,9 +18,9 @@
 {% endif %}
 
 <section class="panel table-panel devices-table">
-  <div class="table-scroll">
+  <div class="table-scroll" role="region" aria-label="{{ t.device_tokens }}" tabindex="0">
   <table class="data-table">
-    <thead><tr><th>{{ t.token_fingerprint }}</th><th>{{ t.user }}</th><th>{{ t.device }}</th><th>{{ t.device_id }}</th><th>{{ t.created }}</th><th>{{ t.last_used }}</th><th>{{ t.status }}</th><th class="align-right">{{ t.actions }}</th></tr></thead>
+    <thead><tr><th scope="col">{{ t.token_fingerprint }}</th><th scope="col">{{ t.user }}</th><th scope="col">{{ t.device }}</th><th scope="col">{{ t.device_id }}</th><th scope="col">{{ t.created }}</th><th scope="col">{{ t.last_used }}</th><th scope="col">{{ t.status }}</th><th scope="col" class="align-right">{{ t.actions }}</th></tr></thead>
     <tbody>
     {% for token in tokens %}
       <tr>

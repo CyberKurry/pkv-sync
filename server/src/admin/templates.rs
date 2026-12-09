@@ -590,6 +590,100 @@ mod tests {
         assert!(css.contains("--pkv-mark"));
     }
 
+    fn relative_luminance(hex: &str) -> f64 {
+        let channel = |i: usize| {
+            let value = u8::from_str_radix(&hex[i..i + 2], 16).expect("hex channel") as f64 / 255.0;
+            if value <= 0.03928 {
+                value / 12.92
+            } else {
+                ((value + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5)
+    }
+
+    fn contrast_ratio(a: &str, b: &str) -> f64 {
+        let (hi, lo) = {
+            let (x, y) = (relative_luminance(a), relative_luminance(b));
+            if x >= y {
+                (x, y)
+            } else {
+                (y, x)
+            }
+        };
+        (hi + 0.05) / (lo + 0.05)
+    }
+
+    /// The palette is a contract, not a taste: a token tweak that drops a
+    /// text pair below WCAG 2.1 AA (4.5:1) or a control border below the
+    /// 3:1 non-text floor is a regression, in either theme.
+    #[test]
+    fn admin_css_palette_meets_wcag_aa_in_both_themes() {
+        let css = include_str!("../../static/admin.css");
+        let hex = |value: &str| -> String {
+            let start = value.find('#').expect("token must be a hex colour");
+            value[start..start + 7].to_string()
+        };
+        for (theme, selector) in [
+            ("light", ":root {"),
+            ("dark", ":root[data-theme=\"dark\"] {"),
+        ] {
+            let start = css.find(selector).expect("token block");
+            let block = &css[start..start + css[start..].find("\n}").expect("token block end")];
+            let token = |name: &str| -> String {
+                let key = format!("--pkv-{name}:");
+                let at = block
+                    .find(&key)
+                    .unwrap_or_else(|| panic!("{theme} lacks {key}"));
+                hex(block[at + key.len()..].split(';').next().unwrap().trim())
+            };
+            let surfaces = [
+                ("paper", token("paper")),
+                ("raised", token("paper-raised")),
+                ("sunken", token("paper-sunken")),
+            ];
+            for ink in [
+                "ink",
+                "ink-soft",
+                "ink-mute",
+                "ink-faint",
+                "mark",
+                "ok",
+                "warn",
+                "err",
+            ] {
+                for (surface, background) in &surfaces {
+                    let ratio = contrast_ratio(&token(ink), background);
+                    assert!(
+                        ratio >= 4.5,
+                        "{theme} --pkv-{ink} on {surface} is {ratio:.2}:1, below AA 4.5:1"
+                    );
+                }
+            }
+            for (surface, background) in &surfaces {
+                let ratio = contrast_ratio(&token("control-edge"), background);
+                assert!(
+                    ratio >= 3.0,
+                    "{theme} --pkv-control-edge on {surface} is {ratio:.2}:1, below the 3:1 floor"
+                );
+            }
+            // Text painted on a filled surface must clear AA too.
+            for (ink, fill) in [
+                ("mark-ink", "mark"),
+                ("ok", "ok-soft"),
+                ("warn", "warn-soft"),
+                ("err", "err-soft"),
+                ("mark", "mark-faint"),
+            ] {
+                let ratio = contrast_ratio(&token(ink), &token(fill));
+                assert!(
+                    ratio >= 4.5,
+                    "{theme} --pkv-{ink} on --pkv-{fill} is {ratio:.2}:1, below AA 4.5:1"
+                );
+            }
+        }
+    }
+
     #[test]
     fn admin_templates_reference_existing_icon_symbols() {
         let sprite = include_str!("../../static/lucide-icons.svg");
@@ -737,7 +831,8 @@ mod tests {
         assert!(css.contains("fill: none;"));
         assert!(css.contains("stroke-width: 2;"));
         assert!(css.contains(".nav-icon {\n    width: 18px;"));
-        assert!(css.contains(".metric-head .admin-icon {\n    width: 32px;"));
+        // Metric glyphs sit in a bordered chip sized for the 28px row height.
+        assert!(css.contains(".metric-head .admin-icon {\n    width: 28px;"));
         assert!(css.contains(".page-bar h1 {\n    font-family: var(--pkv-font-display);"));
         assert!(css.contains(".panel-header h2 {\n    font-family: var(--pkv-font-display);"));
         assert!(css.contains("letter-spacing: var(--pkv-tracking-meta);"));
@@ -776,15 +871,65 @@ mod tests {
         assert!(css.contains("input:disabled,\nselect:disabled,\ntextarea:disabled"));
         assert!(css.contains(".danger-row .danger"));
         assert!(css.contains(".sidebar-close {\n        display: inline-flex;"));
-        assert!(css.contains("width: 40px;\n        height: 40px;"));
-        assert!(css.contains("min-height: 44px;"));
+        assert!(css.contains("width: 44px;\n        height: 44px;"));
+        // The auth screen uses the large control height token, not a literal.
+        assert!(css.contains("min-height: var(--pkv-control-h-lg);"));
         assert!(css.contains(".table-panel {\n    background: var(--pkv-paper-raised);"));
-        assert!(css.contains(".table-scroll {\n    overflow-x: auto;"));
+        assert!(css.contains("max-height: calc(100vh - 232px);\n    overflow: auto;"));
         assert!(css.contains(".panel-warning {"));
         assert!(css.contains(".file-link {"));
         assert!(css.contains(".hint {"));
         assert!(css.contains(".diff-split {\n    display: grid;"));
         assert!(css.contains(".diff-split-row {\n    display: grid;"));
+
+        // Ergonomics contract: the pointer targets and the focus treatment
+        // are the parts a redesign is most likely to quietly regress.
+        assert!(css.contains("--pkv-hit-min: 24px;"));
+        assert!(css.contains("--pkv-control-h: 36px;"));
+        assert!(css.contains("--pkv-control-h-lg: 44px;"));
+        for selector in [
+            ".nav-link",
+            ".table-action",
+            ".icon-button",
+            ".check-row",
+            ".revision-range-short",
+            ".settings-tabs a",
+            ".update-banner a",
+            ".update-upgrade button",
+            ".file-view-tabs button",
+            ".danger-row .danger",
+        ] {
+            // Only the base rule carries the sizing: a later modifier
+            // selector such as `.icon-button:focus-visible` is a different
+            // rule and must not be mistaken for it.
+            let needle = format!("{selector} {{");
+            let start = css
+                .find(&needle)
+                .unwrap_or_else(|| panic!("missing base rule for {selector}"));
+            let body = css[start..].split('}').next().unwrap();
+            assert!(
+                body.contains("min-height: var(--pkv-hit-min)")
+                    || body.contains("min-height: var(--pkv-control-h")
+                    || body.contains("min-height: 40px")
+                    || body.contains("min-height: 32px")
+                    || body.contains("height: var(--pkv-control-h)")
+                    || body.contains("width: var(--pkv-control-h)"),
+                "{selector} must keep a >=24px pointer target, got: {body}"
+            );
+        }
+        // Keyboard focus is never suppressed; it is a visible outline.
+        assert!(css.contains("*:focus-visible {\n    outline: 2px solid var(--pkv-mark);"));
+        assert!(!css.contains("*:focus-visible {\n    outline: none;"));
+        // No decorative gradients in the console chrome.
+        assert!(!css.contains("linear-gradient("));
+        assert!(!css.contains("radial-gradient("));
+        // A skip link exists and is reachable before the sidebar.
+        let layout = include_str!("../../templates/layout.html");
+        assert!(layout.contains(r##"<a class="skip-link" href="#admin-main">"##));
+        assert!(layout.contains(r#"<main id="admin-main" class="page-content" tabindex="-1">"#));
+        // The mobile drawer is a real control, not an aria-hidden checkbox.
+        assert!(!layout.contains("type=\"checkbox\" aria-hidden=\"true\""));
+        assert!(layout.contains("type=\"checkbox\" aria-label=\"{{ t.toggle_navigation }}\""));
     }
 
     #[test]
@@ -1624,8 +1769,9 @@ mod tests {
         assert!(html.contains("vault_pull"));
         assert!(html.contains("Main Vault"));
         assert!(html.contains("Laptop"));
-        assert!(html.contains("<th>Vault</th>"));
+        assert!(html.contains("<th scope=\"col\">Vault</th>"));
         assert!(!html.contains("<th>Detail</th>"));
+        assert!(!html.contains("<th scope=\"col\">Detail</th>"));
         assert!(html.contains("<summary>ID</summary>"));
         assert!(html.contains("PKVSync-Plugin"));
         assert!(html.contains("/admin/static/lucide-icons.svg#filter"));
