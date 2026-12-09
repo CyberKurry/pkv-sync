@@ -34,6 +34,15 @@ and this project adheres to semantic versioning starting at v1.0.0.
   labeled vault and owner details on history and an expandable commit
   range on diffs. Long paths wrap within the card on narrow screens.
 
+### Security
+
+- Plugin tooling: `ws` 8.22.1 → 8.23.1 clears GHSA-37g9-w4hg-h9qr (memory
+  exhaustion via unbounded automatic pong responses). It is a dev-only
+  transitive dependency of the test environment (`happy-dom`); the plugin
+  ships no runtime dependencies, so `main.js` is unchanged. The lockfile
+  pins the official registry URL and integrity hash, and `npm ci` installs
+  8.23.1 from it.
+
 ## [1.10.2] - 2026-11-20
 
 ### Fixed
