@@ -12,14 +12,13 @@ Self-hosted, Git-backed synchronization for Obsidian.
 
 ## Current release
 
-PKV Sync 1.10.2 ships its MCP Registry metadata under the canonical
-GitHub namespace case (`io.github.CyberKurry/pkv-sync`). The product content
-matches 1.10.1: an edit made while a pull downloads a file becomes a visible
-conflict instead of overwriting the other device's committed version, a
-refused file is reported on every pass instead of showing a green status,
-one per-file rejection no longer wedges the vault, moving a note with a
-non-ASCII name keeps its Markdown links, and an interrupted self-update
-restores the previous build. Upgrade the server and plugin together.
+PKV Sync 1.11.0 is a front-end release. The admin console and the plugin
+now share one infrastructure design system, with WCAG 2.1 AA text contrast
+in both themes, flat fills, 36 px primary controls, visible keyboard focus,
+a skip link, labelled mobile navigation, and pinned table headers. File
+history and diff headers show the full path once with vault and owner
+details, and the plugin's previously unstyled modal families now ship with
+rules. Upgrade the server and plugin together.
 
 ## What it is
 

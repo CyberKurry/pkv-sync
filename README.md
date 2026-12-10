@@ -7,22 +7,29 @@ The name is **PKV Sync**: **PKV** is the initialism of **Personal Knowledge Vaul
 [![CI](https://github.com/cyberkurry/pkv-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/cyberkurry/pkv-sync/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](./LICENSE)
 
-Document version: v1.10.2.
+Document version: v1.11.0.
 
 English · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-Hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md)
 
 ## Status
 
-PKV Sync 1.10.2 ships its MCP Registry metadata under the canonical
-GitHub namespace case (`io.github.CyberKurry/pkv-sync`), which is the name
-the registry's OCI ownership check compares against. The product content
-matches 1.10.1: an edit made while a pull is downloading a file becomes a
-visible conflict instead of being pushed over the other device's committed
-version; a file the server refuses is reported on every pass instead of
-turning the status bar green, and one per-file rejection no longer wedges
-the rest of the vault; moving a note with a non-ASCII name keeps its
-Markdown links intact; and an interrupted self-update restores the previous
-plugin build. Upgrade the server and plugin together.
+PKV Sync 1.11.0 is a front-end release. The admin console and the Obsidian
+plugin now share one infrastructure design system: a signal-blue accent,
+flat fills, square-leaning radii, and light and dark palettes tuned
+separately rather than inverted. Every text pair clears WCAG 2.1 AA in both
+themes, and the admin palette is pinned by a test that computes the ratios
+from the token blocks.
+
+The console adds the ergonomics an operations surface needs: pointer targets
+are at least 24×24 px, with 36 px primary controls and 44 px on login/setup;
+keyboard focus is a visible outline that is never suppressed; a skip link
+jumps past the sidebar; the mobile drawer is a labelled control; table
+headers carry `scope="col"`; scrollable tables are bounded regions with
+pinned headers; and the active nav item announces `aria-current="page"`.
+File history and diff headers show the full path once, with labelled vault
+and owner details and an expandable commit range. In the plugin, conflict
+list rows are real buttons, and the modal families that had no stylesheet
+rule at all are now styled. Upgrade the server and plugin together.
 
 ## Features
 

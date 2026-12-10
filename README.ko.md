@@ -7,13 +7,15 @@ PKV Sync는 Obsidian Vault를 자체 호스팅으로 동기화하는 Git 네이�
 [![CI](https://github.com/cyberkurry/pkv-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/cyberkurry/pkv-sync/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](./LICENSE)
 
-문서 버전: v1.10.2.
+문서 버전: v1.11.0.
 
 [English](./README.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-Hant.md) · [日本語](./README.ja.md) · 한국어
 
 ## 릴리스 상태
 
-PKV Sync 1.10.2는 MCP Registry 메타데이터를 GitHub 네임스페이스의 정규 대소문자(`io.github.CyberKurry/pkv-sync`)로 제공합니다. 이는 레지스트리의 OCI 소유권 검사가 비교하는 이름입니다. 제품 내용은 1.10.1과 같습니다. pull이 파일을 다운로드하는 동안의 편집은 다른 기기의 커밋된 버전을 덮어쓰는 대신 눈에 보이는 충돌이 되고, 서버가 거부한 파일은 상태 표시줄을 녹색으로 되돌리는 대신 매번 보고되며, 파일 단위 거부 하나가 Vault 전체를 막지 않습니다. 비 ASCII 이름의 노트를 이동해도 Markdown 링크가 유지되고, 중단된 자체 업데이트는 이전 플러그인 빌드를 복원합니다. 서버와 플러그인을 함께 업그레이드하세요.
+PKV Sync 1.11.0은 프런트엔드 릴리스입니다. 관리자 콘솔과 Obsidian 플러그인이 이제 하나의 인프라스트럭처 디자인 시스템을 공유합니다. 시그널 블루 강조색, 평면 채우기, 각진 모서리, 그리고 단순 반전이 아니라 각각 조정된 라이트/다크 팔레트를 사용합니다. 두 테마 모두 본문 색상 대비가 WCAG 2.1 AA를 충족하며, 관리자 콘솔 팔레트는 token 블록에서 대비율을 계산하는 테스트로 고정됩니다.
+
+관리자 콘솔에는 운영 화면에 필요한 사용성이 더해졌습니다. 클릭 대상은 최소 24×24 px, 주요 컨트롤은 36 px, 로그인/초기 설정 화면은 44 px입니다. 키보드 포커스는 항상 보이는 윤곽선이며 억제되지 않습니다. 건너뛰기 링크는 사이드바를 지나 본문으로 이동하고, 모바일 드로어는 레이블이 있는 컨트롤이 되었습니다. 표 머리글 셀은 `scope="col"`을 가지며, 스크롤 가능한 표는 경계가 있는 영역으로 머리글 행이 고정됩니다. 현재 탐색 항목은 `aria-current="page"`를 알립니다. 파일 기록과 diff 헤더는 전체 경로를 한 번만 표시하고, 레이블이 붙은 Vault 및 소유자 정보와 펼칠 수 있는 커밋 범위를 제공합니다. 플러그인에서는 충돌 목록 행이 실제 버튼이 되었고, 스타일 규칙이 전혀 없던 모달 계열에도 규칙이 추가되었습니다. 서버와 플러그인을 함께 업그레이드하세요.
 
 ## 기능
 

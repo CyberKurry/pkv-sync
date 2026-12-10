@@ -7,6 +7,8 @@ and this project adheres to semantic versioning starting at v1.0.0.
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-10
+
 ### Changed
 
 - Admin Web UI and Obsidian plugin: the front ends now share one

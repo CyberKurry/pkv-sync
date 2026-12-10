@@ -7,13 +7,15 @@ PKV Sync 是一个自托管的、Git 原生的 Obsidian 笔记库同步服务端
 [![CI](https://github.com/cyberkurry/pkv-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/cyberkurry/pkv-sync/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](./LICENSE)
 
-文档版本：v1.10.2。
+文档版本：v1.11.0。
 
 [English](./README.md) · 简体中文 · [繁體中文](./README.zh-Hant.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md)
 
 ## 状态
 
-PKV Sync 1.10.2 以 GitHub 命名空间的规范大小写（`io.github.CyberKurry/pkv-sync`）提供 MCP Registry 元数据，这正是注册表 OCI 归属校验所比对的名称。产品内容与 1.10.1 相同：在拉取下载某个文件期间产生的本地编辑会形成可见冲突，而不是覆盖另一台设备已提交的版本；被服务端拒绝的文件会在每一趟同步中持续上报，而不是把状态条变绿，单个逐文件拒绝也不再卡住整个笔记库；移动非 ASCII 名称的笔记时 Markdown 链接保持完整；中断的自更新会恢复上一版插件构建。请同时升级服务端和插件。
+PKV Sync 1.11.0 是一个前端版本。管理后台与 Obsidian 插件现在共用一套基础设施风格的设计系统：信号蓝强调色、纯平填充、偏方正的圆角，明暗两套配色分别调校而非简单反相。两套主题下所有正文配色都达到 WCAG 2.1 AA，管理后台的调色板由测试从 token 块计算对比度并锁定。
+
+管理后台补齐了运维界面应有的易用性：可点击目标至少 24×24 px，主控件 36 px，登录与初始化页 44 px；键盘焦点是可见的描边且永不被抑制；跳转链接可越过侧栏直达正文；移动端抽屉是带标签的控件；表头单元格带 `scope="col"`；可滚动表格是带边界的区域且表头固定；当前导航项会播报 `aria-current="page"`。文件历史与 diff 头部只显示一次完整路径，并带标注的笔记库与所有者信息以及可展开的提交范围。插件里冲突列表行改为真正的按钮，之前完全没有样式规则的模态框家族也已补全。请同时升级服务端和插件。
 
 ## 功能
 
